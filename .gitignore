@@ -4,3 +4,11 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+# large archives
+*.zip
+*.7z
+*.rar
+
+# logs / env
+.env
+*.log
