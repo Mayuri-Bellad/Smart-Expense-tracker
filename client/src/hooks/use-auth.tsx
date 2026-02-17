@@ -25,7 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   } = useQuery<User | null>({
     queryKey: [api.auth.me.path],
     queryFn: async () => {
-      const res = await fetch(api.auth.me.path);
+      const res = await fetch(api.auth.me.path, { credentials: "include" });
       if (res.status === 401) return null;
       if (!res.ok) throw new Error("Failed to fetch user");
       return api.auth.me.responses[200].parse(await res.json());
@@ -35,19 +35,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (credentials: Pick<InsertUser, "username" | "password">) => {
+    mutationFn: async (
+      credentials: Pick<InsertUser, "username" | "password">,
+    ) => {
       const res = await fetch(api.auth.login.path, {
         method: api.auth.login.method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(credentials),
+        credentials: "include",
       });
-      
+
       if (!res.ok) {
-        if (res.status === 401) {
-          throw new Error("Invalid username or password");
-        }
+        if (res.status === 401) throw new Error("Invalid username or password");
         throw new Error("Login failed");
       }
+
       return api.auth.login.responses[200].parse(await res.json());
     },
     onSuccess: (user: User) => {
@@ -72,18 +74,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: api.auth.register.method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
+        credentials: "include",
       });
 
       if (!res.ok) {
-        if (res.status === 409) {
-          throw new Error("Username already exists");
-        }
+        if (res.status === 409) throw new Error("Username already exists");
         if (res.status === 400) {
-           const error = api.auth.register.responses[400].parse(await res.json());
-           throw new Error(error.message);
+          const error = api.auth.register.responses[400].parse(
+            await res.json(),
+          );
+          throw new Error(error.message);
         }
         throw new Error("Registration failed");
       }
+
       return api.auth.register.responses[201].parse(await res.json());
     },
     onSuccess: (user: User) => {
@@ -106,12 +110,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     mutationFn: async () => {
       const res = await fetch(api.auth.logout.path, {
         method: api.auth.logout.method,
+        credentials: "include",
       });
       if (!res.ok) throw new Error("Logout failed");
     },
     onSuccess: () => {
       queryClient.setQueryData([api.auth.me.path], null);
-      queryClient.clear(); // Clear all data on logout
+      queryClient.clear();
       toast({
         title: "Logged out",
         description: "See you next time!",
@@ -131,7 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user: user ?? null,
         isLoading,
-        error,
+        error: error ?? null,
         loginMutation,
         logoutMutation,
         registerMutation,
@@ -144,8 +149,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error("useAuth must be used within an AuthProvider");
-  }
+  if (!context) throw new Error("useAuth must be used within an AuthProvider");
   return context;
 }

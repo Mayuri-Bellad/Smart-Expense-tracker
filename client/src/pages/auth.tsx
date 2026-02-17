@@ -14,12 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Form,
   FormControl,
@@ -36,12 +31,14 @@ const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
-const registerSchema = insertUserSchema.extend({
-  confirmPassword: z.string()
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords do not match",
-  path: ["confirmPassword"],
-});
+const registerSchema = insertUserSchema
+  .extend({
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
 
 export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();
@@ -59,7 +56,7 @@ export default function AuthPage() {
       email: "",
       username: "",
       password: "",
-      confirmPassword: ""
+      confirmPassword: "",
     },
   });
 
@@ -70,32 +67,32 @@ export default function AuthPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-2 bg-background">
       {/* Left Panel - Branding */}
-      <div className="hidden lg:flex flex-col justify-between p-12 bg-[#0F172A] text-white relative overflow-hidden">
+      <div className="hidden lg:flex flex-col justify-between p-12 bg-[bg-purple-900] text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-accent/30 pointer-events-none" />
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/10 rounded-full blur-3xl" />
-        
+
         <div className="relative z-10 flex items-center gap-3">
-           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-black/20">
-              $
-           </div>
-           <span className="font-display font-bold text-2xl tracking-tight">SmartTracker</span>
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-black/20">
+            $
+          </div>
+          <span className="font-display font-bold text-2xl tracking-tight">
+            Smart Expense Tracker
+          </span>
         </div>
 
         <div className="relative z-10 max-w-lg">
           <h1 className="font-display text-5xl font-bold leading-tight mb-6">
-            Master your money,<br />
+            Master your money,
+            <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
               Design your future.
             </span>
           </h1>
-          <p className="text-lg text-slate-400 leading-relaxed">
-            Track expenses, visualize income, and gain total control over your financial life with our premium dashboard.
+          <p className="text-lg text-slate-900 leading-relaxed">
+            Track expenses, visualize income, and gain total control over your
+            financial life with our premium dashboard.
           </p>
-        </div>
-
-        <div className="relative z-10 text-sm text-slate-500 font-medium">
-          © 2024 SmartTracker Inc. All rights reserved.
         </div>
       </div>
 
@@ -109,15 +106,34 @@ export default function AuthPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <Tabs
+              value={activeTab}
+              onValueChange={setActiveTab}
+              className="w-full"
+            >
               <TabsList className="grid w-full grid-cols-2 mb-8 h-12 p-1 bg-muted/50 rounded-xl">
-                <TabsTrigger value="login" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all">Login</TabsTrigger>
-                <TabsTrigger value="register" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all">Register</TabsTrigger>
+                <TabsTrigger
+                  value="login"
+                  className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+                >
+                  Login
+                </TabsTrigger>
+                <TabsTrigger
+                  value="register"
+                  className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm transition-all"
+                >
+                  Register
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="login">
                 <Form {...loginForm}>
-                  <form onSubmit={loginForm.handleSubmit((data) => loginMutation.mutate(data))} className="space-y-4">
+                  <form
+                    onSubmit={loginForm.handleSubmit((data) =>
+                      loginMutation.mutate(data),
+                    )}
+                    className="space-y-4"
+                  >
                     <FormField
                       control={loginForm.control}
                       name="username"
@@ -125,7 +141,11 @@ export default function AuthPage() {
                         <FormItem>
                           <FormLabel>Username</FormLabel>
                           <FormControl>
-                            <Input placeholder="johndoe" {...field} className="h-11 rounded-xl bg-muted/30" />
+                            <Input
+                              //placeholder="johndoe"
+                              {...field}
+                              className="h-11 rounded-xl bg-muted/30"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -138,18 +158,25 @@ export default function AuthPage() {
                         <FormItem>
                           <FormLabel>Password</FormLabel>
                           <FormControl>
-                            <Input type="password" placeholder="••••••••" {...field} className="h-11 rounded-xl bg-muted/30" />
+                            <Input
+                              type="password"
+                              //placeholder="••••••••"
+                              {...field}
+                              className="h-11 rounded-xl bg-muted/30"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <Button 
-                      type="submit" 
-                      className="w-full h-11 rounded-xl font-semibold shadow-lg shadow-primary/20" 
+                    <Button
+                      type="submit"
+                      className="w-full h-11 rounded-xl font-semibold shadow-lg shadow-primary/20"
                       disabled={loginMutation.isPending}
                     >
-                      {loginMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      {loginMutation.isPending && (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      )}
                       Sign In
                     </Button>
                   </form>
@@ -158,7 +185,12 @@ export default function AuthPage() {
 
               <TabsContent value="register">
                 <Form {...registerForm}>
-                  <form onSubmit={registerForm.handleSubmit((data) => registerMutation.mutate(data))} className="space-y-4">
+                  <form
+                    onSubmit={registerForm.handleSubmit((data) =>
+                      registerMutation.mutate(data),
+                    )}
+                    className="space-y-4"
+                  >
                     <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={registerForm.control}
@@ -167,7 +199,11 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>Full Name</FormLabel>
                             <FormControl>
-                              <Input placeholder="John Doe" {...field} className="h-11 rounded-xl bg-muted/30" />
+                              <Input
+                                //placeholder="John Doe"
+                                {...field}
+                                className="h-11 rounded-xl bg-muted/30"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -180,7 +216,11 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>Username</FormLabel>
                             <FormControl>
-                              <Input placeholder="johndoe" {...field} className="h-11 rounded-xl bg-muted/30" />
+                              <Input
+                                //placeholder="johndoe"
+                                {...field}
+                                className="h-11 rounded-xl bg-muted/30"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -194,7 +234,12 @@ export default function AuthPage() {
                         <FormItem>
                           <FormLabel>Email</FormLabel>
                           <FormControl>
-                            <Input type="email" placeholder="john@example.com" {...field} className="h-11 rounded-xl bg-muted/30" />
+                            <Input
+                              type="email"
+                              //placeholder="john@example.com"
+                              {...field}
+                              className="h-11 rounded-xl bg-muted/30"
+                            />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -208,7 +253,12 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>Password</FormLabel>
                             <FormControl>
-                              <Input type="password" placeholder="••••••••" {...field} className="h-11 rounded-xl bg-muted/30" />
+                              <Input
+                                type="password"
+                                //placeholder="••••••••"
+                                {...field}
+                                className="h-11 rounded-xl bg-muted/30"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -221,19 +271,26 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>Confirm</FormLabel>
                             <FormControl>
-                              <Input type="password" placeholder="••••••••" {...field} className="h-11 rounded-xl bg-muted/30" />
+                              <Input
+                                type="password"
+                                //placeholder="••••••••"
+                                {...field}
+                                className="h-11 rounded-xl bg-muted/30"
+                              />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
                     </div>
-                    <Button 
-                      type="submit" 
-                      className="w-full h-11 rounded-xl font-semibold bg-accent hover:bg-accent/90 shadow-lg shadow-accent/20" 
+                    <Button
+                      type="submit"
+                      className="w-full h-11 rounded-xl font-semibold bg-accent hover:bg-accent/90 shadow-lg shadow-accent/20"
                       disabled={registerMutation.isPending}
                     >
-                      {registerMutation.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      {registerMutation.isPending && (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      )}
                       Create Account
                     </Button>
                   </form>

@@ -9,9 +9,14 @@ import IncomesPage from "@/pages/incomes";
 import ExpensesPage from "@/pages/expenses";
 import NotFound from "@/pages/not-found";
 import { Loader2 } from "lucide-react";
+import ExpensePrediction from "@/pages/expense-prediction";
 
 // Protected Route Component
-function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
+function ProtectedRoute({
+  component: Component,
+}: {
+  component: React.ComponentType;
+}) {
   const { user, isLoading } = useAuth();
 
   if (isLoading) {
@@ -33,7 +38,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/auth" component={AuthPage} />
-      
+
       {/* Protected Routes */}
       <Route path="/">
         <ProtectedRoute component={Dashboard} />
@@ -43,6 +48,9 @@ function Router() {
       </Route>
       <Route path="/expenses">
         <ProtectedRoute component={ExpensesPage} />
+      </Route>
+      <Route path="/expense-prediction">
+        <ProtectedRoute component={ExpensePrediction} />
       </Route>
 
       <Route component={NotFound} />

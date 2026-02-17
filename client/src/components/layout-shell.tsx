@@ -1,18 +1,15 @@
 import { ReactNode } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Link, useLocation } from "wouter";
-import { 
-  LayoutDashboard, 
-  Wallet, 
-  CreditCard, 
-  LogOut, 
-  Menu 
-} from "lucide-react";
 import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+  LayoutDashboard,
+  Wallet,
+  CreditCard,
+  LogOut,
+  Menu,
+  Sparkles,
+} from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 
 export function LayoutShell({ children }: { children: ReactNode }) {
@@ -27,32 +24,44 @@ export function LayoutShell({ children }: { children: ReactNode }) {
     <div className="flex flex-col h-full gap-4">
       <div className="flex items-center gap-3 px-2 mb-8">
         <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-primary/20">
-          $
+          ₹
         </div>
         <div>
-          <h1 className="font-display font-bold text-xl">SmartTracker</h1>
-          <p className="text-xs text-muted-foreground font-medium">Manage your wealth</p>
+          <h1 className="font-display font-bold text-ml">
+            Smart Expense Tracker
+          </h1>
+          <p className="text-xs text-muted-foreground font-medium">
+            Manage your wealth
+          </p>
         </div>
       </div>
 
       <nav className="flex-1 space-y-2">
-        <NavLink 
-          href="/" 
-          active={location === "/"} 
-          icon={<LayoutDashboard className="w-5 h-5" />} 
-          label="Dashboard" 
+        <NavLink
+          href="/"
+          active={location === "/"}
+          icon={<LayoutDashboard className="w-5 h-5" />}
+          label="Dashboard"
         />
-        <NavLink 
-          href="/incomes" 
-          active={location === "/incomes"} 
-          icon={<Wallet className="w-5 h-5" />} 
-          label="Incomes" 
+        <NavLink
+          href="/incomes"
+          active={location === "/incomes"}
+          icon={<Wallet className="w-5 h-5" />}
+          label="Incomes"
         />
-        <NavLink 
-          href="/expenses" 
-          active={location === "/expenses"} 
-          icon={<CreditCard className="w-5 h-5" />} 
-          label="Expenses" 
+        <NavLink
+          href="/expenses"
+          active={location === "/expenses"}
+          icon={<CreditCard className="w-5 h-5" />}
+          label="Expenses"
+        />
+      </nav>
+      <nav>
+        <NavLink
+          href="/expense-prediction"
+          active={location === "/expense-prediction"}
+          icon={<Sparkles className="w-5 h-5" />}
+          label="Predict Expenses"
         />
       </nav>
 
@@ -63,12 +72,14 @@ export function LayoutShell({ children }: { children: ReactNode }) {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold truncate">{user?.name}</p>
-            <p className="text-xs text-muted-foreground truncate">{user?.email}</p>
+            <p className="text-xs text-muted-foreground truncate">
+              {user?.email}
+            </p>
           </div>
         </div>
 
-        <Button 
-          variant="outline" 
+        <Button
+          variant="outline"
           className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10 border-destructive/20"
           onClick={handleLogout}
         >
@@ -88,22 +99,22 @@ export function LayoutShell({ children }: { children: ReactNode }) {
 
       {/* Mobile Sidebar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-border/50 px-4 py-3 flex items-center justify-between">
-         <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold shadow-md">
-              $
-            </div>
-            <span className="font-display font-bold text-lg">SmartTracker</span>
-         </div>
-         <Sheet>
-           <SheetTrigger asChild>
-             <Button variant="ghost" size="icon">
-               <Menu className="w-5 h-5" />
-             </Button>
-           </SheetTrigger>
-           <SheetContent side="left" className="w-80 p-6">
-             <NavContent />
-           </SheetContent>
-         </Sheet>
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-white font-bold shadow-md">
+            $
+          </div>
+          <span className="font-display font-bold text-lg">SmartTracker</span>
+        </div>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon">
+              <Menu className="w-5 h-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-80 p-6">
+            <NavContent />
+          </SheetContent>
+        </Sheet>
       </div>
 
       {/* Main Content */}
@@ -116,19 +127,36 @@ export function LayoutShell({ children }: { children: ReactNode }) {
   );
 }
 
-function NavLink({ href, active, icon, label }: { href: string; active: boolean; icon: ReactNode; label: string }) {
+function NavLink({
+  href,
+  active,
+  icon,
+  label,
+}: {
+  href: string;
+  active: boolean;
+  icon: ReactNode;
+  label: string;
+}) {
   return (
-    <Link 
-      href={href} 
+    <Link
+      href={href}
       className={`
         flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group
-        ${active 
-          ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25 font-medium' 
-          : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+        ${
+          active
+            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 font-medium"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground"
         }
       `}
     >
-      <span className={active ? '' : 'group-hover:scale-110 transition-transform duration-200'}>
+      <span
+        className={
+          active
+            ? ""
+            : "group-hover:scale-110 transition-transform duration-200"
+        }
+      >
         {icon}
       </span>
       {label}
